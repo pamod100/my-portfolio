@@ -306,3 +306,106 @@ body:has(.certificate-dialog[open]) { overflow: hidden; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001s !important; transition-duration: .001s !important; }
   .button:hover { transform: none; }
 }
+
+/* =========================================
+   CHRISTMAS SNOWFLAKE ANIMATION
+========================================= */
+
+.christmas-snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 9;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -35px;
+  left: var(--snow-left);
+
+  width: auto;
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+
+  color: #ffffff;
+  font-family: "Segoe UI Symbol", sans-serif;
+  font-size: var(--snow-size);
+  font-weight: normal;
+  line-height: 1;
+
+  opacity: var(--snow-opacity);
+
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.5),
+    0 0 10px rgba(96, 165, 250, 0.35);
+
+  filter: drop-shadow(0 0 1px rgba(100, 149, 237, 0.6));
+
+  pointer-events: none;
+  will-change: transform;
+
+  animation:
+    christmas-snow-fall
+    var(--snow-duration)
+    linear
+    var(--snow-delay)
+    infinite;
+}
+
+/* Natural falling and rotating movement */
+
+@keyframes christmas-snow-fall {
+  0% {
+    transform: translate3d(0, -20px, 0)
+      rotate(0deg);
+  }
+
+  25% {
+    transform: translate3d(var(--snow-drift), 25vh, 0)
+      rotate(calc(var(--snow-rotation) * 0.25));
+  }
+
+  50% {
+    transform: translate3d(0, 50vh, 0)
+      rotate(calc(var(--snow-rotation) * 0.5));
+  }
+
+  75% {
+    transform: translate3d(
+        calc(var(--snow-drift) * -0.6),
+        75vh,
+        0
+      )
+      rotate(calc(var(--snow-rotation) * 0.75));
+  }
+
+  100% {
+    transform: translate3d(0, calc(100vh + 70px), 0)
+      rotate(var(--snow-rotation));
+  }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 690px) {
+  .christmas-snowflake:nth-child(n + 31) {
+    display: none;
+  }
+
+  .christmas-snowflake {
+    font-size: calc(var(--snow-size) * 0.8);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowfall {
+    display: none;
+  }
+}

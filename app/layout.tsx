@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { themeBootstrap, themeStyle, themeStyleId } from "@/lib/theme";
+import Snowfall from "../components/Snowfall";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,14 +15,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <head>
         <style id={themeStyleId}>{themeStyle}</style>
-        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: themeBootstrap }}
+        />
       </head>
-      <body>{children}</body>
+
+      <body>
+        <Snowfall />
+        {children}
+      </body>
     </html>
   );
 }
